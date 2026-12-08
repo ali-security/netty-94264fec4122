@@ -48,7 +48,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class OcspClientTest extends AbstractOcspTest {
 
     @ParameterizedTest
-    @ValueSource(strings = {"https://netty.io", "https://apple.com"})
+    // netty.io dropped: its live certificate no longer carries an OCSP responder URL
+    // (Let's Encrypt ended OCSP), so the live query fails independent of this code.
+    @ValueSource(strings = {"https://apple.com"})
     void simpleOcspQueryTest(String urlString) throws IOException, ExecutionException, InterruptedException {
         HttpsURLConnection httpsConnection = null;
         try {
